@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Phone Contact</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f9be;
+        }
+
+        h1 {
+            color: #006eff;
+        }
+
+        .card-label {
+            font-size: 11px;
+            color: #6a6666;
+            text-transform: uppercase;
+        }
+
+        pre {
+            font-size: 13px;
+            color: #201f1f;
+        }
+    </style>
+</head>
+
+<body class="py-4">
+
+    <div class="container">
+
+        <h1 class="mb-1">My Favourite Person Profile</h1>
+        <p class="text-muted mb-4">
+            Introduction to Objects in JavaScript — Grade 4–6
+        </p>
+
+        <!-- Contact Card -->
+        <div class="card shadow-sm mb-3" style="max-width:400px;">
+            <div class="card-body">
+                <h5 class="card-title" style="color:#ff00d4;">Profile</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <span class="card-label d-block">Name</span>
+                        <strong id="name">—</strong>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="card-label d-block">Color</span>
+                        <strong id="color">—</strong>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="card-label d-block">Food</span>
+                        <strong id="food">—</strong>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="card-label d-block">Place</span>
+                        <strong id="place">—</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Code Box -->
+        <div class="card shadow-sm" style="max-width:400px;">
+            <div class="card-body">
+                <h6 style="color:#fb00e2;">JavaScript Object Used</h6>
+                <pre id="codeDisplay" class="bg-light p-3 rounded border mb-0"></pre>
+            </div>
+        </div>
+
+    </div><!-- /container -->
+
+    <script>
+
+        // Step 1 — Create the contact object
+        var myProfile = {
+            "name": "Sarah",
+            "color": "Purple",
+            "food": "Biriyani",
+            "place": "Disney Land"
+        };
+
+        // Show the object in code box
+        var codeEl = document.getElementById("codeDisplay");
+        codeEl.textContent = 'var myProfile = {\n' +
+                '  name:   "' + myProfile.name + '",\n' +
+                '  phone:  "' + myProfile.color + '",\n' +
+                '  school: "' + myProfile["food"] + '",\n' +
+                '  city:   "' + myProfile["place"] + '"\n' +
+                '};';
+
+        // Step 2 — Dot notation
+        var nameEl = document.getElementById("name");
+        var colorEl = document.getElementById("color");
+        nameEl.textContent = myProfile.name;
+        colorEl.textContent = myProfile.color;
+
+        // Step 3 — Bracket notation
+        var foodEl = document.getElementById("food");
+        var placeEl = document.getElementById("place");
+        foodEl.textContent = myProfile.food;
+        placeEl.textContent = myProfile.place;
+
+        
+
+    </script>
+
+</body>
+
+</html>

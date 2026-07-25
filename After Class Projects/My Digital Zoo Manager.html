@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Digital Zoo Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(255, 232, 248);
+            text-align: center;
+            color: #0a0a0a;
+        }
+
+        h1 {
+            color: rgb(1, 104, 1);
+        }
+
+        #zoo {
+            width: 420px;
+            border: 3px solid rgb(2, 51, 136);
+            border-radius: 12px;
+            background-color: white;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .zone {
+            border: 2px solid rgb(235, 106, 0);
+            border-radius: 8px;
+            margin: 10px;
+            padding: 12px;
+            background-color: #f0fff0;
+            text-align: left;
+        }
+
+        .animal {
+            font-weight: bold;
+            color: rgb(0, 106, 255);
+        }
+
+        button {
+            background-color: rgb(234, 255, 0);
+            color: rgb(3, 3, 3);
+            border: none;
+            border-radius: 20px;
+            padding: 10px 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #output {
+            width: 420px;
+            border: 2px dashed rgb(244, 252, 0);
+            border-radius: 10px;
+            background-color: #ffffff;
+            margin: 20px auto;
+            padding: 12px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Digital Zoo Manager</h1>
+
+    <p>
+        Use JavaScript and the DOM to explore animals, zones, parent nodes,
+        child nodes, and sibling nodes.
+    </p>
+
+    <div id="zoo">
+
+        <div class="zone" id="Zone1">
+            <h2>Crocodile Zone</h2>
+            <p>Animal: <span class="animal">Crocodile</span></p>
+        </div>
+
+        <div class="zone" id="Zone2">
+            <h2>Birds Zone</h2>
+            <p>Animal: <span class="animal">Birds</span></p>
+        </div>
+
+        <div class="zone" id="Zone3">
+            <h2>Snake Zone</h2>
+            <p>Animal: <span class="animal">Snake</span></p>
+        </div>
+
+    </div>
+
+    <button onclick="manageZoo()">Manage Zoo</button>
+
+    <div id="output">
+        Zoo information will appear here.
+    </div>
+
+    <script>
+        function manageZoo() {
+
+            // HTML DOM: Selecting elements from the webpage
+            let zoo = document.getElementById("zoo");
+            let crocodile = document.getElementById("Zone1");
+            let birds = document.getElementById("Zone2");
+            let snake = document.getElementById("Zone3");
+            let output = document.getElementById("output");
+
+            // The DOM Tree: zoo is the parent container of all animal zones
+            let parentNodeName = crocodile.parentNode.id;
+
+            // Parent, Child, and Sibling Nodes
+            let firstChildZone = zoo.children[0].id;
+            let secondChildZone = zoo.children[1].id;
+            let nextSiblingZone = crocodile.nextElementSibling.id;
+            let previousSiblingZone = birds.previousElementSibling.id;
+
+            // Types of Nodes
+            let elementNodeType = crocodile.nodeType;
+            let textNodeType = crocodile.firstChild.nodeType;
+
+            // JavaScript and the DOM: Changing content and style
+            crocodile.style.backgroundColor = "#fff3cd";
+            birds.style.backgroundColor = "#d1ecf1";
+            snake.style.backgroundColor = "#f8d7da";
+
+            crocodile.querySelector("h2").innerHTML = "Updated Crocodile Zone";
+            birds.querySelector("h2").innerHTML = "Updated Birds Zone";
+            snake.querySelector("h2").innerHTML = "Updated Snake Zone";
+
+            output.innerHTML =
+                "<strong>DOM Tree Information:</strong><br>" +
+                "Parent of Crocodile Zone: " + parentNodeName + "<br>" +
+                "First child of Zoo: " + firstChildZone + "<br>" +
+                "Second child of Zoo: " + secondChildZone + "<br><br>" +
+
+                "<strong>Sibling Node Information:</strong><br>" +
+                "Next sibling of Crocodile Zone: " + nextSiblingZone + "<br>" +
+                "Previous sibling of Snake Zone: " + previousSiblingZone + "<br><br>" +
+
+                "<strong>Types of Nodes:</strong><br>" +
+                "Crocodile Zone element node type: " + elementNodeType + "<br>" +
+                "Crocodile Zone first child text node type: " + textNodeType + "<br><br>" +
+
+                "<strong>DOM Update:</strong><br>" +
+                "The animal zone headings and background colours were updated using JavaScript.";
+        }
+    </script>
+
+</body>
+
+</html>

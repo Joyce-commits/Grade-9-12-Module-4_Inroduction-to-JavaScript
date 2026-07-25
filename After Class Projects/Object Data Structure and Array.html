@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Objects and Arrays Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        span {
+            font-weight: bold;
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>JavaScript Objects & Arrays Demo</h2>
+
+    <!-- Displaying Object Data -->
+    <div class="section">
+        <h3>1. Displaying Object via Keys</h3>
+        <p>User Name: <span id="obj-name"></span></p>
+        <p>User Role: <span id="obj-role"></span></p>
+    </div>
+
+    <!-- Displaying Array Data by Index -->
+    <div class="section">
+        <h3>2. Displaying Array via Index Values</h3>
+        <p>First Element (Index 0): <span id="arr-index0"></span></p>
+        <p>Second Element (Index 1): <span id="arr-index1"></span></p>
+    </div>
+
+    <!-- Displaying Array Using Join -->
+    <div class="section">
+        <h3>3. Displaying Array Using join()</h3>
+        <p>Joined String: <span id="arr-join"></span></p>
+    </div>
+
+    <!-- Displaying Array After Pop -->
+    <div class="section">
+        <h3>4. Displaying Array after pop()</h3>
+        <p>Removed Element: <span id="arr-popped"></span></p>
+        <p>Remaining Array: <span id="arr-after-pop"></span></p>
+    </div>
+
+    <script>
+        // 1. Creating an Object Variable
+        const userProfile = {
+            fullName: "Joyce",
+            role: "Web Developer",
+            experience: "5 years"
+        };
+
+        // Displaying object values using keys (Dot notation)
+        document.getElementById("obj-name").innerText = userProfile.fullName;
+        document.getElementById("obj-role").innerText = userProfile.role;
+
+
+        // 2. Creating an Array Variable
+        const techStack = ["HTML", "CSS", "JavaScript", "React"];
+
+        // Displaying array values by index numbers
+        document.getElementById("arr-index0").innerText = techStack[0];
+        document.getElementById("arr-index1").innerText = techStack[1];
+
+
+        // 3. Displaying the whole array using the join() function
+        // This converts the entire array into a single string separated by arrows
+        const joinedString = techStack.join(" ➔ ");
+        document.getElementById("arr-join").innerText = joinedString;
+
+
+        // 4. Using the pop() function on the array
+        // pop() removes the last element ("React") and returns it
+        const removedElement = techStack.pop();
+        document.getElementById("arr-popped").innerText = removedElement;
+
+        // Displaying the remaining whole array (automatically converted to comma-separated string)
+        document.getElementById("arr-after-pop").innerText = techStack;
+    </script>
+
+</body>
+
+</html>

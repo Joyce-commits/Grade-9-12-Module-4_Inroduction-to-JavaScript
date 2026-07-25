@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div>
+        <div >
+            <h1>JavaScript Demo</h1>
+        
+            <h2>Current Date</h2>
+            <p id="current-date"></p>
+        
+            <h2>Random Set of Numbers (Loop)</h2>
+            <ul id="random-set"></ul>
+        
+            <h2>Rounded Random Number</h2>
+            <p id="rounded-random"></p>
+        </div>
+        
+        <script>
+            // 1. Current Date using the built-in Date object
+                const currentDate = new Date();
+                document.getElementById('current-date').textContent = currentDate.toDateString();
+
+                // 2. Random Set of Numbers using a for loop and Math.random()
+                const randomSetList = document.getElementById('random-set');
+                const totalNumbers = 5;
+
+                for (let i = 0; i < totalNumbers; i++) {
+                    // Generates a random decimal between 0 and 100
+                    let randomNumber = Math.random() * 100;
+
+                    // Create a new list item element
+                    let listItem = document.createElement('li');
+                    listItem.textContent = `Number ${i + 1}: ${randomNumber}`;
+
+                    // Append to the list
+                    randomSetList.appendChild(listItem);
+                }
+
+                // 3. Rounded Random Number using Math.random() and Math.round()
+                // Generates a random number between 1 and 500, then rounds it to the nearest integer
+                const rawRandom = (Math.random() * 499) + 1;
+                const roundedRandom = Math.round(rawRandom);
+                document.getElementById('rounded-random').textContent = `Raw: ${rawRandom} -> Rounded: ${roundedRandom}`;
+
+        </script>
+    </div>
+    
+</body>
+</html>
